@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: hydra-lab
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true      # Render gera um segredo aleatorio
+      - key: MONGODB_URI
+        sync: false              # voce cola a string do Atlas no dashboard
+      - key: SEED_WEAK_USER
+        value: "1"               # cria admin/123456 como alvo do Hydra

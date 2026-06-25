@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>login // lab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="card">
+    <div class="prompt">auth --login</div>
+    <h1>LOGIN</h1>
+    <% if (error) { %><div class="msg err"><%= error %></div><% } %>
+    <form method="POST" action="/login">
+      <label for="username">usuário</label>
+      <input id="username" name="username" autocomplete="off" autofocus>
+      <label for="password">senha</label>
+      <input id="password" name="password" type="password" autocomplete="off">
+      <button type="submit">Entrar</button>
+    </form>
+    <div class="foot">sem conta? <a href="/register">registrar</a></div>
+  </div>
+</body>
+</html>

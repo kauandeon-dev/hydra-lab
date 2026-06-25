@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>registro // lab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="card">
+    <div class="prompt">auth --register</div>
+    <h1>REGISTRO</h1>
+    <% if (error) { %><div class="msg err"><%= error %></div><% } %>
+    <% if (ok) { %><div class="msg ok"><%= ok %></div><% } %>
+    <form method="POST" action="/register">
+      <label for="username">usuário</label>
+      <input id="username" name="username" autocomplete="off" autofocus>
+      <label for="password">senha</label>
+      <input id="password" name="password" type="password" autocomplete="off">
+      <button type="submit">Criar conta</button>
+    </form>
+    <div class="foot">já tem conta? <a href="/login">login</a></div>
+  </div>
+</body>
+</html>

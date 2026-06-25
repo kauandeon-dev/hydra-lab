@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongo:27017/hydra_lab
+      JWT_SECRET: troque-isto-em-producao
+      SEED_WEAK_USER: "1"
+    depends_on:
+      - mongo
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+volumes:
+  mongo_data:
